@@ -8,6 +8,7 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { ProjectsOverlay } from './components/ProjectsOverlay';
 import { ScrollHUD } from './components/ScrollHUD';
 import { SkillsOverlay } from './components/SkillsOverlay';
+import { VideoBg } from './components/VideoBg';
 import { SkillCoreSpec } from './data/skillsData';
 import { CAMERA_STOPS, getActiveStop, StopId } from './scene/cameraPath';
 import { HeroBattlefieldScene } from './scene/HeroBattlefieldScene';
@@ -16,6 +17,7 @@ import { ambientAudio } from './utils/ambientAudio';
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
+  const [bgMode, setBgMode] = useState<'video' | '3d'>('video');
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [mobileLite, setMobileLite] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -104,8 +106,24 @@ export function App() {
   const handleToggleSound = () => {
     setSoundEnabled((prev) => {
       const next = !prev;
-      if (next) ambientAudio.start();
-      else ambientAudio.stop();
+      if (bgMode === '3d') {
+        if (next) ambientAudio.start();
+        else ambientAudio.stop();
+      } else {
+        ambientAudio.stop();
+      }
+      return next;
+    });
+  };
+
+  const handleToggleBgMode = () => {
+    setBgMode((prev) => {
+      const next = prev === 'video' ? '3d' : 'video';
+      if (next === 'video') {
+        ambientAudio.stop();
+      } else if (soundEnabled) {
+        ambientAudio.start();
+      }
       return next;
     });
   };
@@ -114,19 +132,25 @@ export function App() {
 
   return (
     <>
-      <LoadingScreen />
-      <HeroBattlefieldScene
-        scrollProgressRef={scrollProgressRef}
-        selectedSkillId={selectedSkillId}
-        onSelectSkill={setSelectedSkillId}
-        selectedProjectId={selectedProjectId}
-        onSelectProject={setSelectedProjectId}
-        beaconPulse={beaconPulse}
-        mobileLite={mobileLite}
-        reducedMotion={reducedMotion}
-      />
+      {bgMode === '3d' && <LoadingScreen />}
+      {bgMode === 'video' ? (
+        <VideoBg soundEnabled={soundEnabled} reducedMotion={reducedMotion} />
+      ) : (
+        <HeroBattlefieldScene
+          scrollProgressRef={scrollProgressRef}
+          selectedSkillId={selectedSkillId}
+          onSelectSkill={setSelectedSkillId}
+          selectedProjectId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+          beaconPulse={beaconPulse}
+          mobileLite={mobileLite}
+          reducedMotion={reducedMotion}
+        />
+      )}
       <HeroOverlay
         scrollProgress={scrollProgress}
+        bgMode={bgMode}
+        onToggleBgMode={handleToggleBgMode}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
         mobileLite={mobileLite}

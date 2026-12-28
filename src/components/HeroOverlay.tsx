@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { ArrowDown, FileText, Gauge, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowDown, Box, FileText, Gauge, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { CAMERA_STOPS, StopId } from '../scene/cameraPath';
 
 interface HeroOverlayProps {
   scrollProgress: number;
+  bgMode: 'video' | '3d';
+  onToggleBgMode: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   mobileLite: boolean;
@@ -13,6 +15,8 @@ interface HeroOverlayProps {
 
 export function HeroOverlay({
   scrollProgress,
+  bgMode,
+  onToggleBgMode,
   soundEnabled,
   onToggleSound,
   mobileLite,
@@ -43,8 +47,11 @@ export function HeroOverlay({
         ))}
       </nav>
 
-      {/* Soft readability scrim — fades slightly deeper in corridor to keep text crisp */}
-      <div className="hero-readability-scrim" style={{ opacity: 0.45 + heroFade * 0.55 }} />
+      {/* Soft readability scrim — lighter in video mode so the glowing stained-glass scene shines through */}
+      <div
+        className="hero-readability-scrim"
+        style={{ opacity: bgMode === 'video' ? 0.18 + heroFade * 0.28 : 0.45 + heroFade * 0.55 }}
+      />
 
       {/* Top minimal utility HUD */}
       <header
@@ -103,25 +110,38 @@ export function HeroOverlay({
         >
           <button
             type="button"
+            onClick={onToggleBgMode}
+            className="hud-pill"
+            data-active={bgMode === 'video'}
+            aria-label={bgMode === 'video' ? 'Switch to 3D battlefield background' : 'Switch to video background'}
+          >
+            {bgMode === 'video' ? <Box size={13} /> : <Play size={13} />}
+            <span className="hide-sm">{bgMode === 'video' ? '3D Scene' : 'Video BG'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleSound}
             className="hud-pill"
             data-active={soundEnabled}
-            aria-label={soundEnabled ? 'Mute ambient sound' : 'Enable ambient sound'}
+            aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
           >
             {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
             <span className="hide-sm">{soundEnabled ? 'Audio On' : 'Muted'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleLite}
-            className="hud-pill"
-            data-active={mobileLite}
-            aria-label="Toggle lighter rendering mode"
-          >
-            <Gauge size={13} />
-            <span className="hide-sm">{mobileLite ? 'Lite Mode' : 'Full Quality'}</span>
-          </button>
+          {bgMode === '3d' && (
+            <button
+              type="button"
+              onClick={onToggleLite}
+              className="hud-pill"
+              data-active={mobileLite}
+              aria-label="Toggle lighter rendering mode"
+            >
+              <Gauge size={13} />
+              <span className="hide-sm">{mobileLite ? 'Lite Mode' : 'Full Quality'}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -293,6 +313,13 @@ export function HeroOverlay({
               <li>• rusty_metal_02 — War Machine &amp; Rebar PBR (CC0)</li>
               <li>• dark_rock — Foreground Boulders PBR (CC0)</li>
             </ul>
+            <p style={{ fontSize: '0.78rem', color: 'var(--text-smoke)', lineHeight: 1.55, marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-steel)' }}>
+              Video background streamed via official YouTube embed (not re-hosted):{' '}
+              <a href="https://www.youtube.com/watch?v=f17J3AXVK5w" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
+                &ldquo;DOOMSDAY IS HERE&rdquo; — Marvel Entertainment
+              </a>
+              .
+            </p>
           </div>
         </div>
       )}
