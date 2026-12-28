@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { PROJECT_SLOTS, ProjectSlot } from '../../data/projectsPlaceholder';
 import { SKILL_CORES, SkillCoreSpec } from '../../data/skillsData';
+import { GlbModel } from './GlbModel';
 
 interface CollectibleVaultPodsProps {
   scrollProgressRef: MutableRefObject<number>;
@@ -11,56 +12,6 @@ interface CollectibleVaultPodsProps {
   selectedProjectId: string;
   onSelectProject: (id: string) => void;
   reducedMotion: boolean;
-}
-
-/** Battle-scarred round alloy shield texture (anodized satin finish, zero franchise logos) */
-function createShieldRelicTexture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 256;
-  const ctx = c.getContext('2d')!;
-  const cx = 128;
-  const cy = 128;
-  [
-    [122, '#7f1d1d'],
-    [98, '#cbd5e1'],
-    [74, '#991b1b'],
-    [52, '#1e3a8a'],
-  ].forEach(([r, col]) => {
-    ctx.fillStyle = col as string;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r as number, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.fillStyle = '#e2e8f0';
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5 - Math.PI / 2;
-    const r = i % 2 === 0 ? 44 : 18;
-    const x = cx + Math.cos(a) * r;
-    const y = cy + Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fill();
-
-  // Emerald fracture scar
-  ctx.strokeStyle = '#070c0a';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.moveTo(46, 26);
-  ctx.lineTo(116, 108);
-  ctx.lineTo(98, 144);
-  ctx.lineTo(164, 198);
-  ctx.stroke();
-  ctx.strokeStyle = '#3be8a0';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
 }
 
 /** Stained-glass-inspired holographic card for the 4 real GitHub projects */
@@ -117,7 +68,7 @@ function createThroneProjectTexture(proj: ProjectSlot, selected: boolean): THREE
   return tex;
 }
 
-/** Golden mystic mandala seal texture for the LangChain pod relic */
+/** Golden mystic mandala seal framing the LangChain Sorcerer chamber */
 function createMandalaTex(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 256;
@@ -141,7 +92,7 @@ function createMandalaTex(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c);
 }
 
-/** Engraved gold-and-emerald nameplate for each right-wing skill pod */
+/** Engraved gold-and-emerald nameplate for each right-wing stasis chamber */
 function createSkillPlaque(label: string): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 384;
@@ -161,12 +112,20 @@ function createSkillPlaque(label: string): THREE.CanvasTexture {
   return tex;
 }
 
+const SKILL_TROPHY_MAP: Record<SkillCoreSpec['id'], { file: string; height: number; tint?: string; accent: string }> = {
+  react: { file: 'cyber_ninja.glb', height: 2.32, tint: '#b6efff', accent: '#62f0ff' },
+  'python-fastapi': { file: 'fantasy_warrior.glb', height: 2.38, tint: '#d4e2f5', accent: '#75b8ff' },
+  langchain: { file: 'old_wizard.glb', height: 2.35, tint: '#ffe3ad', accent: '#ffcb52' },
+  mongodb: { file: 'fantasy_giant.glb', height: 2.48, tint: '#7de39c', accent: '#3be8a0' },
+  angular: { file: 'cyber_samurai.glb', height: 2.35, tint: '#ffc0cb', accent: '#ff5d78' },
+};
+
 /**
- * Throne Hall's collectible relic galleries & scroll-revealed dais holographic projects:
- * - Left Wing (Stop 02 About): Sculpted Shield & Armored Chest-Core Bust stasis pods
- * - Right Wing (Stop 03 Skills): 5 interactive relic containment pods (synced with SkillsOverlay)
- * - Central Dais (Stop 04 Projects): 4 stained-glass holographic cards that fade in cleanly near Stop 04
- *   so the Hero establishing view stays grand and unobstructed!
+ * Collectible Hero Trophy Vaults powered by real sculpted CC0 GLB humanoid figures (~19K tris each!)
+ * housed inside illuminated glass stasis chambers — zero blocky/Minecraft shapes!
+ * - Left Wing (Stop 02 About): Caped Hero + Knight Shield & Crimson Sentinel Robot stasis pods
+ * - Right Wing (Stop 03 Skills): 5 interactive full-body warrior trophy pods synced with SkillsOverlay
+ * - Central Dais (Stop 04 Projects): 4 scroll-revealed stained-glass holographic GitHub project cards
  */
 export function CollectibleVaultPods({
   scrollProgressRef,
@@ -177,7 +136,6 @@ export function CollectibleVaultPods({
   reducedMotion,
 }: CollectibleVaultPodsProps) {
   const {
-    shieldTex,
     mandalaTex,
     skillPlaques,
     projTexIdle,
@@ -185,23 +143,18 @@ export function CollectibleVaultPods({
     baseMat,
     goldMat,
     glassMat,
-    crimsonMat,
-    darkMetalMat,
   } = useMemo(() => {
     return {
-      shieldTex: createShieldRelicTexture(),
       mandalaTex: createMandalaTex(),
       skillPlaques: SKILL_CORES.map((s) => createSkillPlaque(s.shortLabel)),
       projTexIdle: PROJECT_SLOTS.map((p) => createThroneProjectTexture(p, false)),
       projTexActive: PROJECT_SLOTS.map((p) => createThroneProjectTexture(p, true)),
       baseMat: new THREE.MeshStandardMaterial({ color: '#111714', roughness: 0.48, metalness: 0.62, envMapIntensity: 0.4 }),
       goldMat: new THREE.MeshStandardMaterial({ color: '#c49635', roughness: 0.36, metalness: 0.72, envMapIntensity: 0.48 }),
-      crimsonMat: new THREE.MeshStandardMaterial({ color: '#8f1d1d', roughness: 0.38, metalness: 0.64, envMapIntensity: 0.45 }),
-      darkMetalMat: new THREE.MeshStandardMaterial({ color: '#1c2226', roughness: 0.45, metalness: 0.65, envMapIntensity: 0.4 }),
       glassMat: new THREE.MeshBasicMaterial({
         color: '#2be08c',
         transparent: true,
-        opacity: 0.085,
+        opacity: 0.08,
         depthWrite: false,
         side: THREE.DoubleSide,
       }),
@@ -210,31 +163,28 @@ export function CollectibleVaultPods({
 
   const relicRefs = useRef<(THREE.Group | null)[]>([]);
   const aboutPodRefs = useRef<(THREE.Group | null)[]>([]);
+  const mandalaRef = useRef<THREE.Mesh | null>(null);
   const projectRefs = useRef<(THREE.Group | null)[]>([]);
   const projectMatRefs = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
   const projectsGroupRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
     return () => {
-      shieldTex.dispose();
       mandalaTex.dispose();
       skillPlaques.forEach((t) => t.dispose());
       projTexIdle.forEach((t) => t.dispose());
       projTexActive.forEach((t) => t.dispose());
       baseMat.dispose();
       goldMat.dispose();
-      crimsonMat.dispose();
-      darkMetalMat.dispose();
       glassMat.dispose();
     };
-  }, [shieldTex, mandalaTex, skillPlaques, projTexIdle, projTexActive, baseMat, goldMat, crimsonMat, darkMetalMat, glassMat]);
+  }, [mandalaTex, skillPlaques, projTexIdle, projTexActive, baseMat, goldMat, glassMat]);
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     const prog = scrollProgressRef.current;
 
-    // Fade project cards IN strictly as the camera arrives at Stop 04 (Projects = 0.75)
-    // so Hero (0.0), About (0.25), Skills (0.50), and Contact (1.0) keep the grand dais clean!
+    // Reveal holographic project cards strictly near Stop 04 (0.75) so Hero stays grand & unobstructed
     const distProj = Math.abs(prog - 0.75);
     const projVis = Math.max(0, Math.min(1, 1 - (distProj - 0.08) / 0.1));
     if (projectsGroupRef.current) {
@@ -254,126 +204,110 @@ export function CollectibleVaultPods({
 
     aboutPodRefs.current.forEach((g, i) => {
       if (!g) return;
-      g.rotation.y = Math.sin(t * 0.55 + i * 1.4) * 0.28;
-      g.position.y = 2.02 + Math.sin(t * 1.3 + i) * 0.08;
+      g.rotation.y = Math.sin(t * 0.45 + i * 1.6) * 0.25;
+      g.position.y = 0.78 + Math.sin(t * 1.2 + i) * 0.05;
     });
     relicRefs.current.forEach((g, i) => {
       if (!g) return;
-      g.rotation.y = t * 0.8 + i;
-      g.position.y = 2.02 + Math.sin(t * 1.8 + i * 0.9) * 0.08;
+      g.rotation.y = Math.sin(t * 0.55 + i * 1.1) * 0.28;
+      g.position.y = 0.74 + Math.sin(t * 1.35 + i * 0.8) * 0.04;
     });
+    if (mandalaRef.current) {
+      mandalaRef.current.rotation.z = t * 0.4;
+    }
   });
 
   // 5 semicircle skill pods arranged on the right wing facing Stop 03 camera
   const skillArc: [number, number][] = [
-    [-3.1, 1.35],
-    [-1.55, 0.2],
+    [-3.35, 1.35],
+    [-1.68, 0.2],
     [0, -0.35],
-    [1.55, 0.2],
-    [3.1, 1.35],
+    [1.68, 0.2],
+    [3.35, 1.35],
   ];
 
   return (
     <group>
-      {/* ============ STOP 02 (ABOUT): LEFT WING COLLECTIBLE STASIS GALLERY ============ */}
+      {/* ============ STOP 02 (ABOUT): LEFT WING FULL-BODY STASIS PODS ============ */}
       <group position={[-10.4, 0, -1.6]} rotation={[0, 0.58, 0]}>
-        {/* Pod A: Cracked Round Vanguard Shield with machined steel bevel rim */}
-        <group position={[-1.45, 0, 0.45]}>
+        {/* Pod A: Sculpted Caped Vanguard Hero + Knight Heater Shield */}
+        <group position={[-1.48, 0, 0.45]}>
           <mesh position={[0, 0.3, 0]} material={baseMat} castShadow>
-            <cylinderGeometry args={[1.08, 1.28, 0.6, 12]} />
+            <cylinderGeometry args={[1.14, 1.34, 0.6, 16]} />
           </mesh>
           <mesh position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
-            <torusGeometry args={[1.04, 0.055, 8, 28]} />
+            <torusGeometry args={[1.08, 0.055, 8, 32]} />
           </mesh>
-          <mesh position={[0, 2.08, 0]} material={glassMat}>
-            <cylinderGeometry args={[0.98, 0.98, 2.9, 20, 1, true]} />
+          <mesh position={[0, 2.18, 0]} material={glassMat}>
+            <cylinderGeometry args={[1.02, 1.02, 3.1, 24, 1, true]} />
           </mesh>
-          <mesh position={[0, 3.53, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
-            <torusGeometry args={[1.02, 0.06, 8, 28]} />
+          <mesh position={[0, 3.74, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
+            <torusGeometry args={[1.06, 0.06, 8, 32]} />
           </mesh>
           <group
             ref={(el) => {
               aboutPodRefs.current[0] = el;
             }}
-            position={[0, 2.02, 0]}
+            position={[0, 0.78, 0]}
           >
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.84, 0.84, 0.1, 32]} />
-              <meshStandardMaterial map={shieldTex} metalness={0.42} roughness={0.54} envMapIntensity={0.4} />
-            </mesh>
-            <mesh material={darkMetalMat}>
-              <torusGeometry args={[0.85, 0.035, 10, 32]} />
-            </mesh>
+            <GlbModel
+              file="caped_hero.glb"
+              height={2.62}
+              tint="#8ba6c4"
+              envMapIntensity={0.42}
+            />
+            <GlbModel
+              file="knight_shield.glb"
+              height={1.1}
+              position={[-0.44, 0.9, 0.28]}
+              rotation={[0.08, 0.42, -0.06]}
+              tint="#9fb0c4"
+              envMapIntensity={0.45}
+            />
           </group>
-          <pointLight position={[0, 2.05, 0.8]} color="#3be8a0" intensity={12} distance={8} decay={2} />
+          <pointLight position={[0, 2.9, 1.1]} color="#72d6ff" intensity={6.5} distance={8} decay={2} />
+          <pointLight position={[0, 1.8, -0.85]} color="#3be8a0" intensity={7} distance={8} decay={2} />
         </group>
 
-        {/* Pod B: Sculpted Crimson-Gold Armored Chest-Core & Helmet Bust */}
-        <group position={[1.45, 0, -0.3]}>
+        {/* Pod B: Sculpted Crimson Armored Sentinel Robot */}
+        <group position={[1.48, 0, -0.3]}>
           <mesh position={[0, 0.3, 0]} material={baseMat} castShadow>
-            <cylinderGeometry args={[1.08, 1.28, 0.6, 12]} />
+            <cylinderGeometry args={[1.14, 1.34, 0.6, 16]} />
           </mesh>
           <mesh position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
-            <torusGeometry args={[1.04, 0.055, 8, 28]} />
+            <torusGeometry args={[1.08, 0.055, 8, 32]} />
           </mesh>
-          <mesh position={[0, 2.08, 0]} material={glassMat}>
-            <cylinderGeometry args={[0.98, 0.98, 2.9, 20, 1, true]} />
+          <mesh position={[0, 2.18, 0]} material={glassMat}>
+            <cylinderGeometry args={[1.02, 1.02, 3.1, 24, 1, true]} />
           </mesh>
-          <mesh position={[0, 3.53, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
-            <torusGeometry args={[1.02, 0.06, 8, 28]} />
+          <mesh position={[0, 3.74, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
+            <torusGeometry args={[1.06, 0.06, 8, 32]} />
           </mesh>
           <group
             ref={(el) => {
               aboutPodRefs.current[1] = el;
             }}
-            position={[0, 2.02, 0]}
+            position={[0, 0.78, 0]}
           >
-            {/* Tapered sculpted armored torso */}
-            <mesh position={[0, -0.1, 0]} material={crimsonMat}>
-              <cylinderGeometry args={[0.52, 0.36, 1.05, 12]} />
-            </mesh>
-            {/* Angled gold pectoral collar trim */}
-            <mesh position={[0, 0.38, 0]} material={goldMat}>
-              <cylinderGeometry args={[0.38, 0.54, 0.14, 12]} />
-            </mesh>
-            {/* Layered shoulder pauldrons */}
-            {[-0.56, 0.56].map((sx) => (
-              <mesh key={sx} position={[sx, 0.24, 0]} rotation={[0, 0, sx > 0 ? -0.45 : 0.45]} material={crimsonMat}>
-                <sphereGeometry args={[0.26, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
-              </mesh>
-            ))}
-            {/* Glowing cyan triangular-bezel chest arc core */}
-            <mesh position={[0, 0.06, 0.42]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
-              <cylinderGeometry args={[0.21, 0.22, 0.08, 6]} />
-            </mesh>
-            <mesh position={[0, 0.06, 0.45]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.14, 0.14, 0.06, 16]} />
-              <meshBasicMaterial color="#7df3ff" toneMapped={false} />
-            </mesh>
-            {/* Contoured rounded helmet dome + gold faceplate & eye slits */}
-            <mesh position={[0, 0.78, 0]} material={crimsonMat}>
-              <sphereGeometry args={[0.28, 16, 14]} />
-            </mesh>
-            <mesh position={[0, 0.76, 0.15]} rotation={[0, -Math.PI * 0.34, 0]} material={goldMat}>
-              <cylinderGeometry args={[0.22, 0.19, 0.38, 16, 1, true, 0, Math.PI * 0.68]} />
-            </mesh>
-            {[-0.08, 0.08].map((ex) => (
-              <mesh key={ex} position={[ex, 0.79, 0.34]}>
-                <boxGeometry args={[0.09, 0.03, 0.04]} />
-                <meshBasicMaterial color="#aef8ff" toneMapped={false} />
-              </mesh>
-            ))}
+            <GlbModel
+              file="red_robot.glb"
+              height={2.62}
+              tint="#cc8f88"
+              envMapIntensity={0.45}
+            />
           </group>
-          <pointLight position={[0, 2.15, 0.8]} color="#ff9d4a" intensity={10} distance={8} decay={2} />
+          <pointLight position={[0, 2.9, 1.1]} color="#ff9d5c" intensity={6.8} distance={8} decay={2} />
+          <pointLight position={[0, 1.8, -0.85]} color="#ff5e3d" intensity={6.5} distance={8} decay={2} />
         </group>
       </group>
 
-      {/* ============ STOP 03 (SKILLS): RIGHT WING 5-POD RELIC GALLERY ============ */}
+      {/* ============ STOP 03 (SKILLS): RIGHT WING 5 FULL-BODY HERO TROPHY PODS ============ */}
       <group position={[10.2, 0, -1.6]} rotation={[0, -0.58, 0]}>
         {SKILL_CORES.map((spec, idx) => {
           const [ox, oz] = skillArc[idx];
           const isSel = spec.id === selectedSkillId;
-          const accent = isSel ? '#ffd166' : '#3be8a0';
+          const trophy = SKILL_TROPHY_MAP[spec.id];
+          const accent = isSel ? '#ffd166' : trophy.accent;
 
           return (
             <group
@@ -391,112 +325,77 @@ export function CollectibleVaultPods({
               }}
             >
               <mesh position={[0, 0.3, 0]} material={baseMat} castShadow>
-                <cylinderGeometry args={[0.66, 0.8, 0.6, 8]} />
+                <cylinderGeometry args={[0.78, 0.94, 0.6, 12]} />
               </mesh>
               <mesh position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[0.64, 0.04, 8, 24]} />
+                <torusGeometry args={[0.75, 0.04, 8, 28]} />
                 <meshBasicMaterial color={accent} toneMapped={false} />
               </mesh>
-              <mesh position={[0, 1.92, 0]}>
-                <cylinderGeometry args={[0.6, 0.6, 2.55, 16, 1, true]} />
+              <mesh position={[0, 2.02, 0]}>
+                <cylinderGeometry args={[0.72, 0.72, 2.8, 20, 1, true]} />
                 <meshBasicMaterial
                   color={accent}
                   transparent
-                  opacity={isSel ? 0.14 : 0.07}
+                  opacity={isSel ? 0.13 : 0.055}
                   depthWrite={false}
                   side={THREE.DoubleSide}
                 />
               </mesh>
-              <mesh position={[0, 0.42, 0.76]} rotation={[-0.22, 0, 0]}>
-                <planeGeometry args={[1.24, 0.27]} />
+              <mesh position={[0, 3.44, 0]} rotation={[Math.PI / 2, 0, 0]} material={goldMat}>
+                <torusGeometry args={[0.75, 0.04, 8, 28]} />
+              </mesh>
+              <mesh position={[0, 0.42, 0.9]} rotation={[-0.22, 0, 0]}>
+                <planeGeometry args={[1.3, 0.28]} />
                 <meshBasicMaterial map={skillPlaques[idx]} toneMapped={false} />
               </mesh>
 
-              {/* Sculpted Relic per Skill Pod */}
+              {/* Real sculpted CC0 full-body warrior trophy inside each stasis chamber */}
               <group
                 ref={(el) => {
                   relicRefs.current[idx] = el;
                 }}
-                position={[0, 2.02, 0]}
+                position={[0, 0.74, 0]}
               >
+                <GlbModel
+                  file={trophy.file}
+                  height={trophy.height}
+                  tint={trophy.tint}
+                  emissive={isSel ? accent : undefined}
+                  emissiveIntensity={isSel ? 0.1 : 0}
+                  envMapIntensity={0.62}
+                />
                 {spec.id === 'python-fastapi' && (
-                  <group>
-                    <mesh>
-                      <cylinderGeometry args={[0.045, 0.055, 1.38, 8]} />
-                      <meshStandardMaterial color="#593f28" roughness={0.84} />
-                    </mesh>
-                    <mesh position={[0, -0.68, 0]} material={goldMat}>
-                      <cylinderGeometry args={[0.07, 0.05, 0.12, 8]} />
-                    </mesh>
-                    <mesh position={[0, 0.42, 0]}>
-                      <boxGeometry args={[0.64, 0.34, 0.36]} />
-                      <meshStandardMaterial
-                        color="#b8c4d0"
-                        emissive="#38bdf8"
-                        emissiveIntensity={0.32}
-                        metalness={0.44}
-                        roughness={0.5}
-                        envMapIntensity={0.38}
-                      />
-                    </mesh>
-                  </group>
+                  <GlbModel
+                    file="dwarven_hammer.glb"
+                    height={1.15}
+                    position={[0.42, 0.95, 0.22]}
+                    rotation={[0.2, 0, -0.35]}
+                    tint="#d8ebff"
+                    envMapIntensity={0.55}
+                  />
                 )}
                 {spec.id === 'langchain' && (
-                  <group>
-                    <mesh>
-                      <planeGeometry args={[1.0, 1.0]} />
-                      <meshBasicMaterial map={mandalaTex} transparent side={THREE.DoubleSide} toneMapped={false} />
-                    </mesh>
-                    <mesh rotation={[0, Math.PI / 2, 0]}>
-                      <planeGeometry args={[0.85, 0.85]} />
-                      <meshBasicMaterial map={mandalaTex} transparent opacity={0.65} side={THREE.DoubleSide} toneMapped={false} />
-                    </mesh>
-                  </group>
-                )}
-                {spec.id === 'mongodb' && (
-                  <group>
-                    <mesh>
-                      <octahedronGeometry args={[0.42, 0]} />
-                      <meshBasicMaterial color={accent} toneMapped={false} />
-                    </mesh>
-                    <mesh rotation={[Math.PI / 2.2, 0.3, 0]} material={goldMat}>
-                      <torusGeometry args={[0.52, 0.025, 8, 24]} />
-                    </mesh>
-                  </group>
-                )}
-                {spec.id === 'react' && (
-                  <group>
-                    <mesh>
-                      <sphereGeometry args={[0.12, 12, 12]} />
-                      <meshBasicMaterial color="#b2f7ff" toneMapped={false} />
-                    </mesh>
-                    <mesh rotation={[0.5, 0.4, 0]}>
-                      <torusGeometry args={[0.4, 0.032, 8, 24]} />
-                      <meshBasicMaterial color="#7df3ff" toneMapped={false} />
-                    </mesh>
-                    <mesh rotation={[-0.5, -0.4, 0]}>
-                      <torusGeometry args={[0.4, 0.032, 8, 24]} />
-                      <meshBasicMaterial color={accent} toneMapped={false} />
-                    </mesh>
-                    <mesh rotation={[Math.PI / 2, 0.25, 0]}>
-                      <torusGeometry args={[0.4, 0.032, 8, 24]} />
-                      <meshBasicMaterial color="#7df3ff" toneMapped={false} />
-                    </mesh>
-                  </group>
-                )}
-                {spec.id === 'angular' && (
-                  <group>
-                    <mesh>
-                      <octahedronGeometry args={[0.44, 0]} />
-                      <meshStandardMaterial color="#be123c" emissive="#9f1239" emissiveIntensity={0.45} metalness={0.52} roughness={0.4} envMapIntensity={0.4} />
-                    </mesh>
-                    <mesh rotation={[0, 0, Math.PI / 4]} material={goldMat}>
-                      <torusGeometry args={[0.42, 0.03, 6, 4]} />
-                    </mesh>
-                  </group>
+                  <mesh ref={mandalaRef} position={[0, 1.35, -0.38]}>
+                    <planeGeometry args={[1.15, 1.15]} />
+                    <meshBasicMaterial
+                      map={mandalaTex}
+                      transparent
+                      opacity={0.75}
+                      depthWrite={false}
+                      side={THREE.DoubleSide}
+                      toneMapped={false}
+                    />
+                  </mesh>
                 )}
               </group>
-              {isSel && <pointLight position={[0, 2.05, 0.6]} color={accent} intensity={14} distance={8} decay={2} />}
+
+              <pointLight
+                position={[0, 2.75, 0.9]}
+                color={accent}
+                intensity={isSel ? 18 : 8}
+                distance={7}
+                decay={2}
+              />
             </group>
           );
         })}

@@ -1,6 +1,6 @@
 # Asset Licenses (CC0 1.0 Public Domain)
 
-All external photographic HDRI and PBR texture assets in this directory are sourced from **Poly Haven** under the **CC0 1.0 Universal (Public Domain)** license:
+All external photographic HDRI and PBR texture assets are sourced from **Poly Haven** under the **CC0 1.0 Universal (Public Domain)** license:
 https://polyhaven.com/license
 
 | Local Path | Poly Haven Asset | Type | License |
@@ -11,4 +11,23 @@ https://polyhaven.com/license
 | `textures/rusty_metal/*` | [Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) | 1K PBR (diff, nor_gl, rough) | CC0 1.0 |
 | `textures/dark_rock/*` | [Dark Rock](https://polyhaven.com/a/dark_rock) | 1K PBR (diff, nor_gl, rough) | CC0 1.0 |
 
-All 3D geometry (ruined skyscrapers, scorched lava-fissured terrain, original horizon war machine, foreground debris/rebar, storm vortex shader, volumetric smoke, embers, and fires) is **100% original procedural Three.js geometry and GLSL shaders** authored for this portfolio — zero franchise characters, logos, or names.
+All sculpted 3D character, throne, shield, hammer, and gargoyle GLB models inside `models/` are sourced from **Mint Free 3D Models** (`mintdotgg/free-3d-models`) under the **CC0 1.0 Universal (Public Domain)** license:
+https://github.com/mintdotgg/free-3d-models/blob/main/LICENSE
+
+| Local Path | Model Name | Scene Role | License |
+| --- | --- | --- | --- |
+| `models/medieval_throne.glb` | Medieval Throne | Sovereign dais throne | CC0 1.0 |
+| `models/black_knight.glb` | Black Armored Knight | Hooded sovereign monarch | CC0 1.0 |
+| `models/hooded_cloak.glb` | Hooded Cloak | Sovereign emerald cloak | CC0 1.0 |
+| `models/gargoyle.glb` | Stone Gargoyle Statue | Flanking dais guardians | CC0 1.0 |
+| `models/caped_hero.glb` | Caped Superhero Character | Stop 02 Stasis Vault I (Pod A) | CC0 1.0 |
+| `models/knight_shield.glb` | Knight Heater Shield | Stop 02 Stasis Vault I (Pod A) | CC0 1.0 |
+| `models/red_robot.glb` | Red Humanoid Robot | Stop 02 Stasis Vault I (Pod B) | CC0 1.0 |
+| `models/cyber_ninja.glb` | Cyber Ninja Character | Stop 03 Stasis Vault II (React) | CC0 1.0 |
+| `models/fantasy_warrior.glb` | Fantasy Warrior Character | Stop 03 Stasis Vault II (Python / FastAPI) | CC0 1.0 |
+| `models/dwarven_hammer.glb` | Dwarven War Hammer | Stop 03 Stasis Vault II (Python / FastAPI) | CC0 1.0 |
+| `models/old_wizard.glb` | Old Wizard with Staff | Stop 03 Stasis Vault II (LangChain) | CC0 1.0 |
+| `models/fantasy_giant.glb` | Fantasy Giant with Club | Stop 03 Stasis Vault II (MongoDB) | CC0 1.0 |
+| `models/cyber_samurai.glb` | Cyber Samurai Character | Stop 03 Stasis Vault II (Angular) | CC0 1.0 |
+
+All cathedral architecture, glass stasis chambers, crackling floor shaders, terrain, skyscrapers, war machine, smoke, embers, and holographic UI panels are original procedural Three.js geometry and GLSL shaders authored for this portfolio. Optional Video BG streams use official `youtube-nocookie.com` embeds only (never downloaded or re-hosted).

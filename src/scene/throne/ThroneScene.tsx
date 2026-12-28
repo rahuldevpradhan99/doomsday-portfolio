@@ -102,13 +102,13 @@ export function ThroneScene({
         <fogExp2 attach="fog" args={['#050e0a', 0.023]} />
 
         <Suspense fallback={null}>
-          <Environment files={assetUrl('assets/hdri/approaching_storm_1k.hdr')} environmentIntensity={0.48} />
+          <Environment files={assetUrl('assets/hdri/approaching_storm_1k.hdr')} environmentIntensity={0.72} />
 
           {/* Ambient cathedral fill (rich emerald bounce + warm bronze torch tones) */}
-          <hemisphereLight args={['#4cd48c', '#26180a', 0.62]} />
-          <directionalLight position={[0, 14, 16]} intensity={0.85} color="#cbd8d2" />
-          {/* Gentle moody front rim sculpting the hooded mask cleanly without washing it out */}
-          <pointLight position={[0.45, 5.95, -11.35]} color="#cbe8d8" intensity={3.8} distance={9} decay={2} />
+          <hemisphereLight args={['#56df96', '#332010', 0.88]} />
+          <directionalLight position={[0, 14, 16]} intensity={1.15} color="#dce8e2" />
+          {/* Gentle moody front rim sculpting the hooded sovereign cleanly */}
+          <pointLight position={[0.45, 6.45, -10.8]} color="#dbeee2" intensity={6.5} distance={10} decay={2} />
 
           <CathedralHall reducedMotion={reducedMotion} mobileLite={mobileLite} />
           <ThroneMonarch reducedMotion={reducedMotion} />

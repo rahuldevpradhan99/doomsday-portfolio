@@ -10,9 +10,9 @@ A cinematic, scroll-driven 3D portfolio built with **React**, **Vite**, **TypeSc
 
 The top-right HUD lets visitors cycle seamlessly between three live backgrounds:
 
-- **Throne Hall** *(default)* — Scroll-driven emerald-and-gold gothic cathedral inspired by the sovereign throne hall, complete with stained-glass lancets, diagonal god-rays, crackling concentric floor rings, twin flaming braziers, relic stasis galleries, and a hooded iron-masked monarch watching from the stepped dais.
+- **Throne Hall** *(default)* — Scroll-driven emerald-and-gold gothic cathedral featuring **real sculpted CC0 GLB 3D models** (~19K triangles each, bundled locally for offline/fast GitHub Pages use): a carved medieval throne, hooded armored sovereign monarch, twin stone gargoyles, and 7 full-body captured warrior trophies housed inside illuminated glass stasis pods.
 - **Battlefield** — Scroll-driven scorched apocalyptic battlefield with lava fissures, tilted ruined skyscrapers, storm vortex & forked lightning, and a colossal war machine on the horizon.
-- **Video BG** — Official looping YouTube embed (`youtube-nocookie.com`, never re-hosted) synced with the HUD mute toggle.
+- **Video BG** — Official online-only YouTube embed switcher (`Throne Room`, `Collection Vault`, `Doomsday Teaser` via `youtube-nocookie.com`, never downloaded or re-hosted) synced with the HUD mute toggle.
 
 Scrolling in either 3D scene flies the camera along a smooth `CatmullRomCurve3` spline with subtle mouse parallax across five stops:
 
@@ -83,4 +83,4 @@ Configured for automatic **GitHub Pages** deployment via [`.github/workflows/dep
 
 ## Asset Licenses
 
-All photographic HDRI and PBR textures are sourced from **Poly Haven** under the **CC0 1.0 Universal (Public Domain)** license. See [`public/assets/LICENSES.md`](public/assets/LICENSES.md) for the full list. All 3D geometry, characters/machines, architecture, particles, and shaders are original designs.
+All photographic HDRI and PBR textures are sourced from **Poly Haven** (`CC0 1.0`), and all 13 sculpted Throne Hall GLB models are sourced from **Mint Free 3D Models** (`mintdotgg/free-3d-models`, `CC0 1.0`). See [`public/assets/LICENSES.md`](public/assets/LICENSES.md) for the complete asset table. All cathedral architecture, terrain, shaders, particles, and UI panels are original designs.

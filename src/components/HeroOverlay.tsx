@@ -305,23 +305,33 @@ export function HeroOverlay({
               </button>
             </div>
             <p style={{ fontSize: '0.86rem', color: 'var(--text-ash)', lineHeight: 1.6, marginBottom: '14px' }}>
-              All photographic HDRI and PBR textures are sourced from{' '}
+              Photographic HDRI &amp; PBR textures from{' '}
               <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
-                Poly Haven (CC0 1.0 Public Domain)
+                Poly Haven (CC0 1.0)
               </a>
-              . All 3D architecture, terrain, war machine geometry, smoke, lightning, and shaders are original designs.
+              . Sculpted 3D throne, gargoyle, sovereign, and stasis trophy GLB models from{' '}
+              <a href="https://github.com/mintdotgg/free-3d-models" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
+                Mint Free 3D Models (CC0 1.0)
+              </a>
+              . All cathedral architecture, terrain, shaders, and UI panels are original designs.
             </p>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--text-bone)' }}>
               <li>• approaching_storm_1k.hdr — HDRI Environment (CC0)</li>
-              <li>• burned_ground_01 — Scorched Terrain PBR (CC0)</li>
-              <li>• cracked_concrete_wall — Ruined Towers &amp; Slabs PBR (CC0)</li>
-              <li>• rusty_metal_02 — War Machine &amp; Rebar PBR (CC0)</li>
-              <li>• dark_rock — Foreground Boulders PBR (CC0)</li>
+              <li>• burned_ground / cracked_concrete / rusty_metal / dark_rock — PBR (CC0)</li>
+              <li>• 13 sculpted GLB models in public/assets/models/ (CC0, listed in LICENSES.md)</li>
             </ul>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-smoke)', lineHeight: 1.55, marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-steel)' }}>
-              Video background streamed via official YouTube embed (not re-hosted):{' '}
+              Optional Video BG streams use official online YouTube embeds (not downloaded or re-hosted):{' '}
+              <a href="https://www.youtube.com/watch?v=0KlHJeAAOck" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
+                Throne Room
+              </a>
+              {' · '}
+              <a href="https://www.youtube.com/watch?v=p4O1bYVXQYo" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
+                Collection Vault
+              </a>
+              {' · '}
               <a href="https://www.youtube.com/watch?v=f17J3AXVK5w" target="_blank" rel="noreferrer" style={{ color: 'var(--cold-green)' }}>
-                &ldquo;DOOMSDAY IS HERE&rdquo; — Marvel Entertainment
+                Doomsday Teaser
               </a>
               .
             </p>
