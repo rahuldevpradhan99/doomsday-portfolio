@@ -163,7 +163,11 @@ export function App() {
           reducedMotion={reducedMotion}
         />
       ) : (
-        <VideoBg soundEnabled={soundEnabled} reducedMotion={reducedMotion} />
+        <VideoBg
+          scrollProgressRef={scrollProgressRef}
+          soundEnabled={soundEnabled}
+          reducedMotion={reducedMotion}
+        />
       )}
 
       <HeroOverlay
