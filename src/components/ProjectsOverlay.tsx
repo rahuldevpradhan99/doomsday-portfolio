@@ -2,19 +2,23 @@ import { ArrowDown, ArrowUp, ExternalLink, Layers } from 'lucide-react';
 import { ALL_REPOS_URL, PROJECT_SLOTS } from '../data/projectsPlaceholder';
 import { StopId } from '../scene/cameraPath';
 
+import { SceneMode } from './HeroOverlay';
+
 interface ProjectsOverlayProps {
   scrollProgress: number;
+  sceneMode?: SceneMode;
   selectedProjectId: string;
   onSelectProject: (id: string) => void;
   onJumpToStop: (id: StopId) => void;
 }
 
 /**
- * Compact holographic dossier bar anchored at Stop 04 (Projects War-Table),
- * leaving the 3D War-Table and War Machine silhouette unobstructed above it.
+ * Compact holographic dossier bar anchored at Stop 04 (Ritual Dais / War-Table),
+ * leaving the 3D holographic cards unobstructed above it.
  */
 export function ProjectsOverlay({
   scrollProgress,
+  sceneMode = 'throne',
   selectedProjectId,
   onSelectProject,
   onJumpToStop,
@@ -69,7 +73,7 @@ export function ProjectsOverlay({
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-            <Layers size={12} /> 04 // Holographic War-Table
+            <Layers size={12} /> {sceneMode === 'throne' ? '04 // Ritual Dais' : '04 // Holographic War-Table'}
           </span>
           <a
             href={ALL_REPOS_URL}

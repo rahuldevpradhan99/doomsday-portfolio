@@ -8,17 +8,23 @@ A cinematic, scroll-driven 3D portfolio built with **React**, **Vite**, **TypeSc
 
 ## Experience
 
-Scrolling flies the camera along a smooth `CatmullRomCurve3` spline through an original, non-franchise apocalyptic battlefield with subtle mouse parallax, volumetric-style fog, storm lightning, drifting smoke, embers, and ash:
+The top-right HUD lets visitors cycle seamlessly between three live backgrounds:
 
-1. **Hero — Battlefield Horizon**: Scorched terrain with animated lava fissures, three parallax layers of ruined tilted skyscrapers, a torn storm vortex sky with forked lightning, foreground instanced debris & fires, and an original colossal war machine silhouetted on the horizon.
-2. **About — Ruined Command Post**: Battered concrete bunker with sandbag barricades, glowing amber CRT terminal, flickering desk lamp, generator LED, snapped comms mast, and an overview of Rahul's background (3+ years in software & product engineering, moving deeper into backend and applied AI).
-3. **Skills — Energy Core Array**: Five interactive 3D containment pedestals synced two-way with the UI panel for **Python / FastAPI**, **LangChain**, **MongoDB**, **React**, and **Angular**.
-4. **Projects — Holographic War-Table**: Tactical steel map table projecting four interactive floating holographic panels for flagship repositories from [`@rahuldevpradhan99`](https://github.com/rahuldevpradhan99):
+- **Throne Hall** *(default)* — Scroll-driven emerald-and-gold gothic cathedral inspired by the sovereign throne hall, complete with stained-glass lancets, diagonal god-rays, crackling concentric floor rings, twin flaming braziers, relic stasis galleries, and a hooded iron-masked monarch watching from the stepped dais.
+- **Battlefield** — Scroll-driven scorched apocalyptic battlefield with lava fissures, tilted ruined skyscrapers, storm vortex & forked lightning, and a colossal war machine on the horizon.
+- **Video BG** — Official looping YouTube embed (`youtube-nocookie.com`, never re-hosted) synced with the HUD mute toggle.
+
+Scrolling in either 3D scene flies the camera along a smooth `CatmullRomCurve3` spline with subtle mouse parallax across five stops:
+
+1. **Hero**: Grand cathedral throne view *(or Battlefield horizon)* with Rahul's title rising into frame.
+2. **About**: Left-wing **Stasis Vault I** relic pods *(or ruined command post)* introducing Rahul's background (3+ years in software & product engineering, moving deeper into backend and applied AI).
+3. **Skills**: Right-wing **Stasis Vault II** five-pod interactive relic gallery *(or energy core array)* synced two-way with the UI panel for **React**, **Python / FastAPI**, **LangChain**, **MongoDB**, and **Angular**.
+4. **Projects**: Central **Ritual Dais** *(or Holographic War-Table)* materializing four interactive holographic panels for flagship repositories from [`@rahuldevpradhan99`](https://github.com/rahuldevpradhan99):
    - [`Ai-Agent-PDF-Buddy`](https://github.com/rahuldevpradhan99/Ai-Agent-PDF-Buddy) — Chat with uploaded PDFs via the Gemini API
    - [`ForgeJSON`](https://github.com/rahuldevpradhan99/ForgeJSON) — Privacy-first local JSON developer workspace
    - [`inojson-clientscript-diff`](https://github.com/rahuldevpradhan99/inojson-clientscript-diff) — Compare, edit, merge, and convert escaped JS in low-code JSON bundles
    - [`game-tracker`](https://github.com/rahuldevpradhan99/game-tracker) — Video game library & PlayStation Network analytics dashboard (Angular 21 Signals & Node.js)
-5. **Contact — Skyward Signal Beacon**: Armored ground emitter firing a cold-green beam straight into the storm vortex with rising pulse rings, one-click email copy (`rahuldevpradhan99@gmail.com`), and a compact message form.
+5. **Contact**: Close-up jump straight to the hooded monarch's sculpted mask at the **Sovereign Throne** *(or skyward signal beacon)* with one-click email copy (`rahuldevpradhan99@gmail.com`) and a compact message form.
 
 ---
 
@@ -36,7 +42,7 @@ Scrolling flies the camera along a smooth `CatmullRomCurve3` spline through an o
 
 - Loading screen with real progress tracking (`useProgress`)
 - Keyboard-accessible **Skip to section** navigation menu and right-side waypoint rail
-- Direct deep-linking via `?stop=about|skills|projects|contact` (or pinned preview via `?preview=<stop>`)
+- Direct deep-linking via `?scene=throne|battlefield|video` and `?stop=about|skills|projects|contact` (or pinned preview via `?preview=<stop>`)
 - **Muted-by-default** procedural Web Audio API storm ambience toggle
 - `prefers-reduced-motion` support
 - **Lite Mode** toggle (auto-enabled on mobile viewports `< 768px`) that disables heavy shadows & postprocessing and reduces DPR/instancing
@@ -65,7 +71,7 @@ npm run preview
 - **Featured Projects**: Edit [`src/data/projectsPlaceholder.ts`](src/data/projectsPlaceholder.ts)
 - **Core Skills**: Edit [`src/data/skillsData.ts`](src/data/skillsData.ts)
 - **About / Contact Copy**: Edit [`src/components/AboutOverlay.tsx`](src/components/AboutOverlay.tsx) and [`src/components/ContactOverlay.tsx`](src/components/ContactOverlay.tsx)
-- **Camera Path Stops**: Edit [`src/scene/cameraPath.ts`](src/scene/cameraPath.ts)
+- **Camera Path Stops**: Edit [`src/scene/throne/thronePath.ts`](src/scene/throne/thronePath.ts) (Throne Hall) and [`src/scene/cameraPath.ts`](src/scene/cameraPath.ts) (Battlefield)
 
 ---
 

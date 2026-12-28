@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AboutOverlay } from './components/AboutOverlay';
 import { ContactOverlay } from './components/ContactOverlay';
-import { HeroOverlay } from './components/HeroOverlay';
+import { HeroOverlay, SceneMode } from './components/HeroOverlay';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ProjectsOverlay } from './components/ProjectsOverlay';
 import { ScrollHUD } from './components/ScrollHUD';
@@ -12,12 +12,17 @@ import { VideoBg } from './components/VideoBg';
 import { SkillCoreSpec } from './data/skillsData';
 import { CAMERA_STOPS, getActiveStop, StopId } from './scene/cameraPath';
 import { HeroBattlefieldScene } from './scene/HeroBattlefieldScene';
+import { ThroneScene } from './scene/throne/ThroneScene';
 import { ambientAudio } from './utils/ambientAudio';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
-  const [bgMode, setBgMode] = useState<'video' | '3d'>('video');
+  const [sceneMode, setSceneMode] = useState<SceneMode>(() => {
+    if (typeof window === 'undefined') return 'throne';
+    const m = new URLSearchParams(window.location.search).get('scene');
+    return m === 'battlefield' || m === 'video' ? m : 'throne';
+  });
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [mobileLite, setMobileLite] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -40,7 +45,6 @@ export function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Honor ?stop=<id> (deep-link + scroll) and ?preview=<id> (pin camera at stop without scrolling)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const previewParam = params.get('preview') as StopId | null;
@@ -64,7 +68,6 @@ export function App() {
     window.scrollTo({ top: target.progress * maxScroll, behavior: 'auto' });
   }, []);
 
-  // GSAP ScrollTrigger binding: maps 0..1 scroll progress to the 3D Catmull-Rom camera spline
   useEffect(() => {
     const track = scrollTrackRef.current;
     if (!track) return;
@@ -106,7 +109,7 @@ export function App() {
   const handleToggleSound = () => {
     setSoundEnabled((prev) => {
       const next = !prev;
-      if (bgMode === '3d') {
+      if (sceneMode !== 'video') {
         if (next) ambientAudio.start();
         else ambientAudio.stop();
       } else {
@@ -116,9 +119,9 @@ export function App() {
     });
   };
 
-  const handleToggleBgMode = () => {
-    setBgMode((prev) => {
-      const next = prev === 'video' ? '3d' : 'video';
+  const handleCycleSceneMode = () => {
+    setSceneMode((prev) => {
+      const next: SceneMode = prev === 'throne' ? 'battlefield' : prev === 'battlefield' ? 'video' : 'throne';
       if (next === 'video') {
         ambientAudio.stop();
       } else if (soundEnabled) {
@@ -132,10 +135,23 @@ export function App() {
 
   return (
     <>
-      {bgMode === '3d' && <LoadingScreen />}
-      {bgMode === 'video' ? (
-        <VideoBg soundEnabled={soundEnabled} reducedMotion={reducedMotion} />
-      ) : (
+      {sceneMode !== 'video' && (
+        <LoadingScreen
+          label={sceneMode === 'throne' ? 'Initializing Throne Hall' : 'Initializing Battlefield'}
+        />
+      )}
+
+      {sceneMode === 'throne' ? (
+        <ThroneScene
+          scrollProgressRef={scrollProgressRef}
+          selectedSkillId={selectedSkillId}
+          onSelectSkill={setSelectedSkillId}
+          selectedProjectId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+          mobileLite={mobileLite}
+          reducedMotion={reducedMotion}
+        />
+      ) : sceneMode === 'battlefield' ? (
         <HeroBattlefieldScene
           scrollProgressRef={scrollProgressRef}
           selectedSkillId={selectedSkillId}
@@ -146,32 +162,38 @@ export function App() {
           mobileLite={mobileLite}
           reducedMotion={reducedMotion}
         />
+      ) : (
+        <VideoBg soundEnabled={soundEnabled} reducedMotion={reducedMotion} />
       )}
+
       <HeroOverlay
         scrollProgress={scrollProgress}
-        bgMode={bgMode}
-        onToggleBgMode={handleToggleBgMode}
+        sceneMode={sceneMode}
+        onCycleSceneMode={handleCycleSceneMode}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
         mobileLite={mobileLite}
         onToggleLite={() => setMobileLite((v) => !v)}
         onJumpToStop={handleJumpToStop}
       />
-      <AboutOverlay scrollProgress={scrollProgress} onJumpToStop={handleJumpToStop} />
+      <AboutOverlay scrollProgress={scrollProgress} sceneMode={sceneMode} onJumpToStop={handleJumpToStop} />
       <SkillsOverlay
         scrollProgress={scrollProgress}
+        sceneMode={sceneMode}
         selectedSkillId={selectedSkillId}
         onSelectSkill={setSelectedSkillId}
         onJumpToStop={handleJumpToStop}
       />
       <ProjectsOverlay
         scrollProgress={scrollProgress}
+        sceneMode={sceneMode}
         selectedProjectId={selectedProjectId}
         onSelectProject={setSelectedProjectId}
         onJumpToStop={handleJumpToStop}
       />
       <ContactOverlay
         scrollProgress={scrollProgress}
+        sceneMode={sceneMode}
         onPulseBeacon={() => setBeaconPulse((n) => n + 1)}
         onJumpToStop={handleJumpToStop}
       />

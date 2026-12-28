@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useProgress } from '@react-three/drei';
 
-export function LoadingScreen() {
+export function LoadingScreen({ label = 'Initializing Throne Hall' }: { label?: string }) {
   const { active, progress } = useProgress();
   const [hidden, setHidden] = useState(false);
 
@@ -49,7 +49,7 @@ export function LoadingScreen() {
           textTransform: 'uppercase',
         }}
       >
-        Initializing Battlefield
+        {label}
       </div>
       <div
         style={{

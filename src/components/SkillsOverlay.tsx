@@ -2,19 +2,23 @@ import { ArrowDown, ArrowUp, Cpu } from 'lucide-react';
 import { SKILL_CORES, SkillCoreSpec, SUPPORTING_STACK } from '../data/skillsData';
 import { StopId } from '../scene/cameraPath';
 
+import { SceneMode } from './HeroOverlay';
+
 interface SkillsOverlayProps {
   scrollProgress: number;
+  sceneMode?: SceneMode;
   selectedSkillId: SkillCoreSpec['id'];
   onSelectSkill: (id: SkillCoreSpec['id']) => void;
   onJumpToStop: (id: StopId) => void;
 }
 
 /**
- * Readable Skills panel anchored on the LEFT edge of Stop 03 (Energy Core Array),
- * leaving the 5-core 3D reactor semicircle cleanly unobstructed on the right/center.
+ * Readable Skills panel anchored on the LEFT edge of Stop 03 (Stasis Vault II / Energy Core Array),
+ * leaving the 5-pod 3D gallery cleanly unobstructed on the right/center.
  */
 export function SkillsOverlay({
   scrollProgress,
+  sceneMode = 'throne',
   selectedSkillId,
   onSelectSkill,
   onJumpToStop,
@@ -66,7 +70,7 @@ export function SkillsOverlay({
             color: 'var(--cold-green)',
           }}
         >
-          <Cpu size={12} /> 03 // Energy Core Array
+          <Cpu size={12} /> {sceneMode === 'throne' ? '03 // Stasis Vault II' : '03 // Energy Core Array'}
         </div>
 
         <h2

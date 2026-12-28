@@ -1,16 +1,19 @@
 import { ArrowDown, ArrowUp, MapPin, Terminal, Server, Sparkles } from 'lucide-react';
 import { StopId } from '../scene/cameraPath';
 
+import { SceneMode } from './HeroOverlay';
+
 interface AboutOverlayProps {
   scrollProgress: number;
+  sceneMode?: SceneMode;
   onJumpToStop: (id: StopId) => void;
 }
 
 /**
- * Readable editorial About panel anchored to Stop 02 (Ruined Command Post).
- * Positioned on the right/lower-center band so the 3D bunker on the left stays unobstructed.
+ * Readable editorial About panel anchored to Stop 02 (Stasis Vault I / Ruined Command Post).
+ * Positioned on the right/lower-center band so the 3D relic pods / bunker on the left stay unobstructed.
  */
-export function AboutOverlay({ scrollProgress, onJumpToStop }: AboutOverlayProps) {
+export function AboutOverlay({ scrollProgress, sceneMode = 'throne', onJumpToStop }: AboutOverlayProps) {
   // Smooth bell curve peaking right at progress = 0.25
   const dist = Math.abs(scrollProgress - 0.25);
   const visibility = Math.max(0, Math.min(1, 1 - (dist - 0.06) / 0.085));
@@ -60,7 +63,7 @@ export function AboutOverlay({ scrollProgress, onJumpToStop }: AboutOverlayProps
             color: 'var(--ember-bright)',
           }}
         >
-          <span>02 // Command Post</span>
+          <span>{sceneMode === 'throne' ? '02 // Stasis Vault I' : '02 // Command Post'}</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--text-smoke)' }}>
             <MapPin size={11} /> Bhubaneswar, IN
           </span>

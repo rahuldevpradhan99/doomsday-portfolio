@@ -2,8 +2,11 @@ import { FormEvent, useState } from 'react';
 import { ArrowUp, Check, Copy, ExternalLink, Mail, Radio, Send } from 'lucide-react';
 import { StopId } from '../scene/cameraPath';
 
+import { SceneMode } from './HeroOverlay';
+
 interface ContactOverlayProps {
   scrollProgress: number;
+  sceneMode?: SceneMode;
   onPulseBeacon: () => void;
   onJumpToStop: (id: StopId) => void;
 }
@@ -12,10 +15,10 @@ const EMAIL = 'rahuldevpradhan99@gmail.com';
 const GITHUB_URL = 'https://github.com/rahuldevpradhan99';
 
 /**
- * Readable Contact panel anchored at Stop 05 (Skyward Signal Beacon),
- * leaving the towering cold-green beam and Horizon War Machine visible beside it.
+ * Readable Contact panel anchored at Stop 05 (Sovereign Throne / Signal Beacon),
+ * leaving the hooded monarch's masked face or beacon beam clearly visible beside it.
  */
-export function ContactOverlay({ scrollProgress, onPulseBeacon, onJumpToStop }: ContactOverlayProps) {
+export function ContactOverlay({ scrollProgress, sceneMode = 'throne', onPulseBeacon, onJumpToStop }: ContactOverlayProps) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -83,7 +86,7 @@ export function ContactOverlay({ scrollProgress, onPulseBeacon, onJumpToStop }: 
             color: 'var(--cold-green)',
           }}
         >
-          <Radio size={12} /> 05 // Signal Beacon Active
+          <Radio size={12} /> {sceneMode === 'throne' ? '05 // Sovereign Throne' : '05 // Signal Beacon Active'}
         </div>
 
         <h2

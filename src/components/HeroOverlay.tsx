@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ArrowDown, Box, FileText, Gauge, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowDown, Box, Crown, FileText, Gauge, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { CAMERA_STOPS, StopId } from '../scene/cameraPath';
+
+export type SceneMode = 'throne' | 'battlefield' | 'video';
 
 interface HeroOverlayProps {
   scrollProgress: number;
-  bgMode: 'video' | '3d';
-  onToggleBgMode: () => void;
+  sceneMode: SceneMode;
+  onCycleSceneMode: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   mobileLite: boolean;
@@ -15,8 +17,8 @@ interface HeroOverlayProps {
 
 export function HeroOverlay({
   scrollProgress,
-  bgMode,
-  onToggleBgMode,
+  sceneMode,
+  onCycleSceneMode,
   soundEnabled,
   onToggleSound,
   mobileLite,
@@ -47,10 +49,10 @@ export function HeroOverlay({
         ))}
       </nav>
 
-      {/* Soft readability scrim — lighter in video mode so the glowing stained-glass scene shines through */}
+      {/* Soft readability scrim — clean bottom glow in throne/video modes so stained-glass light shines through */}
       <div
-        className="hero-readability-scrim"
-        style={{ opacity: bgMode === 'video' ? 0.18 + heroFade * 0.28 : 0.45 + heroFade * 0.55 }}
+        className={sceneMode === 'battlefield' ? 'hero-readability-scrim' : 'hero-readability-scrim hero-readability-scrim-soft'}
+        style={{ opacity: sceneMode === 'battlefield' ? 0.45 + heroFade * 0.55 : heroFade * 0.72 }}
       />
 
       {/* Top minimal utility HUD */}
@@ -110,13 +112,16 @@ export function HeroOverlay({
         >
           <button
             type="button"
-            onClick={onToggleBgMode}
+            onClick={onCycleSceneMode}
             className="hud-pill"
-            data-active={bgMode === 'video'}
-            aria-label={bgMode === 'video' ? 'Switch to 3D battlefield background' : 'Switch to video background'}
+            data-active={sceneMode === 'throne'}
+            title="Cycle: Throne Hall -> Battlefield -> Video BG"
+            aria-label="Cycle background scene mode"
           >
-            {bgMode === 'video' ? <Box size={13} /> : <Play size={13} />}
-            <span className="hide-sm">{bgMode === 'video' ? '3D Scene' : 'Video BG'}</span>
+            {sceneMode === 'throne' ? <Crown size={13} /> : sceneMode === 'battlefield' ? <Box size={13} /> : <Play size={13} />}
+            <span className="hide-sm">
+              {sceneMode === 'throne' ? 'Throne Hall' : sceneMode === 'battlefield' ? 'Battlefield' : 'Video BG'}
+            </span>
           </button>
 
           <button
@@ -130,7 +135,7 @@ export function HeroOverlay({
             <span className="hide-sm">{soundEnabled ? 'Audio On' : 'Muted'}</span>
           </button>
 
-          {bgMode === '3d' && (
+          {sceneMode !== 'video' && (
             <button
               type="button"
               onClick={onToggleLite}
