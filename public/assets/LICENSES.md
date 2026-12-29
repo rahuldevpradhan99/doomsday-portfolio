@@ -6,6 +6,7 @@ https://polyhaven.com/license
 | Local Path | Poly Haven Asset | Type | License |
 | --- | --- | --- | --- |
 | `hdri/approaching_storm_1k.hdr` | [Approaching Storm](https://polyhaven.com/a/approaching_storm) | 1K HDRI Environment Map | CC0 1.0 |
+| `hdri/morning_dawn_1k.hdr` | [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | 1K Daylight HDRI Environment Map | CC0 1.0 |
 | `textures/burned_ground/*` | [Burned Ground 01](https://polyhaven.com/a/burned_ground_01) | 1K PBR (diff, nor_gl, rough) | CC0 1.0 |
 | `textures/cracked_concrete/*` | [Cracked Concrete Wall](https://polyhaven.com/a/cracked_concrete_wall) | 1K PBR (diff, nor_gl, rough) | CC0 1.0 |
 | `textures/rusty_metal/*` | [Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) | 1K PBR (diff, nor_gl, rough) | CC0 1.0 |
@@ -29,5 +30,8 @@ https://github.com/mintdotgg/free-3d-models/blob/main/LICENSE
 | `models/old_wizard.glb` | Old Wizard with Staff | Stop 03 Stasis Vault II (LangChain) | CC0 1.0 |
 | `models/fantasy_giant.glb` | Fantasy Giant with Club | Stop 03 Stasis Vault II (MongoDB) | CC0 1.0 |
 | `models/cyber_samurai.glb` | Cyber Samurai Character | Stop 03 Stasis Vault II (Angular) | CC0 1.0 |
+| `models/dawn/art_deco_skyscraper.glb` | Art Deco Skyscraper | Brand New Day skyline spire | CC0 1.0 |
+| `models/dawn/glass_skyscraper.glb` | Glass Skyscraper Tower | Brand New Day cobalt tower | CC0 1.0 |
+| `models/dawn/water_tower.glb` | Wooden Water Tower | Brand New Day rooftop tower | CC0 1.0 |
 
 All cathedral architecture, glass stasis chambers, crackling floor shaders, terrain, skyscrapers, war machine, smoke, embers, and holographic UI panels are original procedural Three.js geometry and GLSL shaders authored for this portfolio. Optional Video BG streams use official `youtube-nocookie.com` embeds only (never downloaded or re-hosted).

@@ -8,23 +8,30 @@ A cinematic, scroll-driven 3D portfolio built with **React**, **Vite**, **TypeSc
 
 ## Experience
 
-The top-right HUD lets visitors cycle seamlessly between three live backgrounds:
+Visitors open on a calm, warm porcelain **dual-route entry screen** (*"Choose your way in"*):
 
-- **Throne Hall** *(default)* — Scroll-driven emerald-and-gold gothic cathedral featuring **real sculpted CC0 GLB 3D models** (~19K triangles each, bundled locally for offline/fast GitHub Pages use): a carved medieval throne, hooded armored sovereign monarch, twin stone gargoyles, and 7 full-body captured warrior trophies housed inside illuminated glass stasis pods.
-- **Battlefield** — Scroll-driven scorched apocalyptic battlefield with lava fissures, tilted ruined skyscrapers, storm vortex & forked lightning, and a colossal war machine on the horizon.
-- **Video BG** — Official online-only YouTube embed switcher (`Throne Room`, `Collection Vault`, `Doomsday Teaser` via `youtube-nocookie.com`, never downloaded or re-hosted) synced with the HUD mute toggle.
+- **Take the scenic route** → **`Brand New Day` (3D)** *(default)*: Bright golden-hour 60 FPS WebGL rooftop skyline built with hardware MSAA, a Poly Haven daylight HDRI, original smooth crimson/cobalt silk-tension arcs, and locally bundled CC0 NYC skyline GLBs (Art Deco spires, cobalt glass towers, wooden water tower). Zero pixelation, zero heavy postprocessing blur.
+- **Get straight to work** → **Editorial Mode**: Instant zero-WebGL light-mode scrollable portfolio showcasing Hero, Selected Work, Core Stack, and Contact.
 
-Scrolling in either 3D scene flies the camera along a smooth `CatmullRomCurve3` spline with subtle mouse parallax across five stops:
+The full-screen editorial **Menu** drawer (`=`) also lets visitors switch anytime between:
 
-1. **Hero**: Grand cathedral throne view *(or Battlefield horizon)* with Rahul's title rising into frame.
-2. **About**: Left-wing **Stasis Vault I** relic pods *(or ruined command post)* introducing Rahul's background (3+ years in software & product engineering, moving deeper into backend and applied AI).
-3. **Skills**: Right-wing **Stasis Vault II** five-pod interactive relic gallery *(or energy core array)* synced two-way with the UI panel for **React**, **Python / FastAPI**, **LangChain**, **MongoDB**, and **Angular**.
-4. **Projects**: Central **Ritual Dais** *(or Holographic War-Table)* materializing four interactive holographic panels for flagship repositories from [`@rahuldevpradhan99`](https://github.com/rahuldevpradhan99):
+- **Brand New Day (3D)** *(default)*
+- **Straight to Work** *(editorial fast-track)*
+- **Throne Hall (3D)** — Emerald-and-gold gothic cathedral with 13 sculpted CC0 GLB models
+- **Battlefield (3D)** — Scorched horizon battlefield with lava fissures, storm vortex, and war machine
+- **Video BG** — Official online-only `youtube-nocookie.com` embeds + client-only **Local Video** picker with Apple-style **Scroll Flow** scrubbing
+
+Scrolling in any 3D scene flies the camera along a smooth `CatmullRomCurve3` spline with subtle mouse parallax across five stops:
+
+1. **Hero**: Sunlit skyline vista with `Instrument Serif` headline (`Engineer By Trade. Builder By Habit.`).
+2. **About**: Editorial profile card introducing Rahul's 3+ years across enterprise healthcare, backend APIs, and applied AI.
+3. **Skills**: Five smooth titanium-and-glass orbital spheres synced two-way with **React**, **Python / FastAPI**, **LangChain**, **MongoDB**, and **Angular**.
+4. **Work**: Four floating high-DPI editorial glass project slabs for flagship repositories from [`@rahuldevpradhan99`](https://github.com/rahuldevpradhan99):
    - [`Ai-Agent-PDF-Buddy`](https://github.com/rahuldevpradhan99/Ai-Agent-PDF-Buddy) — Chat with uploaded PDFs via the Gemini API
    - [`ForgeJSON`](https://github.com/rahuldevpradhan99/ForgeJSON) — Privacy-first local JSON developer workspace
    - [`inojson-clientscript-diff`](https://github.com/rahuldevpradhan99/inojson-clientscript-diff) — Compare, edit, merge, and convert escaped JS in low-code JSON bundles
    - [`game-tracker`](https://github.com/rahuldevpradhan99/game-tracker) — Video game library & PlayStation Network analytics dashboard (Angular 21 Signals & Node.js)
-5. **Contact**: Close-up jump straight to the hooded monarch's sculpted mask at the **Sovereign Throne** *(or skyward signal beacon)* with one-click email copy (`rahuldevpradhan99@gmail.com`) and a compact message form.
+5. **Contact**: Serene sunlit finale (`Pull up a chair.`) with one-click email copy (`rahuldevpradhan99@gmail.com`), GitHub link, and note form.
 
 ---
 
@@ -42,7 +49,7 @@ Scrolling in either 3D scene flies the camera along a smooth `CatmullRomCurve3` 
 
 - Loading screen with real progress tracking (`useProgress`)
 - Keyboard-accessible **Skip to section** navigation menu and right-side waypoint rail
-- Direct deep-linking via `?scene=throne|battlefield|video` and `?stop=about|skills|projects|contact` (or pinned preview via `?preview=<stop>`)
+- Direct deep-linking via `?scene=dawn|work|throne|battlefield|video` and `?stop=about|skills|projects|contact` (or pinned preview via `?preview=<stop>`)
 - **Muted-by-default** procedural Web Audio API storm ambience toggle
 - `prefers-reduced-motion` support
 - **Lite Mode** toggle (auto-enabled on mobile viewports `< 768px`) that disables heavy shadows & postprocessing and reduces DPR/instancing

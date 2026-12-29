@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, Box, Crown, FileText, Gauge, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { CAMERA_STOPS, StopId } from '../scene/cameraPath';
 
-export type SceneMode = 'throne' | 'battlefield' | 'video';
+export type SceneMode = 'dawn' | 'work' | 'throne' | 'battlefield' | 'video';
 
 interface HeroOverlayProps {
   scrollProgress: number;
@@ -115,12 +115,12 @@ export function HeroOverlay({
             onClick={onCycleSceneMode}
             className="hud-pill"
             data-active={sceneMode === 'throne'}
-            title="Cycle: Throne Hall -> Battlefield -> Video BG"
+            title="Cycle: Brand New Day -> Throne Hall -> Battlefield -> Video BG"
             aria-label="Cycle background scene mode"
           >
-            {sceneMode === 'throne' ? <Crown size={13} /> : sceneMode === 'battlefield' ? <Box size={13} /> : <Play size={13} />}
+            {sceneMode === 'dawn' ? <Crown size={13} /> : sceneMode === 'throne' ? <Crown size={13} /> : sceneMode === 'battlefield' ? <Box size={13} /> : <Play size={13} />}
             <span className="hide-sm">
-              {sceneMode === 'throne' ? 'Throne Hall' : sceneMode === 'battlefield' ? 'Battlefield' : 'Video BG'}
+              {sceneMode === 'dawn' ? 'Brand New Day' : sceneMode === 'throne' ? 'Throne Hall' : sceneMode === 'battlefield' ? 'Battlefield' : 'Video BG'}
             </span>
           </button>
 
