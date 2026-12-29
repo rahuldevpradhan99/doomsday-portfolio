@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import {
   ArrowDown,
-  ArrowLeft,
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -25,8 +25,7 @@ interface DawnMenuDrawerProps {
 }
 
 /**
- * Full-screen warm porcelain editorial menu drawer inspired directly by designeryash.com:
- * Giant Instrument Serif links, expandable project count, email copy, and discreet scene switcher.
+ * Clean full-screen navigation & scene switcher drawer for Rahul's portfolio.
  */
 export function DawnMenuDrawer({
   open,
@@ -58,7 +57,7 @@ export function DawnMenuDrawer({
 
   const modes: { id: SceneMode; label: string }[] = [
     { id: 'dawn', label: 'Brand New Day (3D)' },
-    { id: 'work', label: 'Straight to Work' },
+    { id: 'work', label: 'Reader View' },
     { id: 'throne', label: 'Throne Hall (3D)' },
     { id: 'battlefield', label: 'Battlefield (3D)' },
     { id: 'video', label: 'Video BG' },
@@ -73,8 +72,8 @@ export function DawnMenuDrawer({
         position: 'fixed',
         inset: 0,
         zIndex: 130,
-        background: '#efe7e0',
-        color: '#161a22',
+        background: 'linear-gradient(160deg, #f4f7fb 0%, #eaeff6 100%)',
+        color: '#0f172a',
         padding: '24px clamp(20px, 5vw, 60px) 36px',
         display: 'flex',
         flexDirection: 'column',
@@ -82,10 +81,9 @@ export function DawnMenuDrawer({
         overflowY: 'auto',
       }}
     >
-      {/* Top Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ fontFamily: 'var(--font-editorial)', fontSize: '1.45rem' }}>
-          RDP <span style={{ color: '#c92434' }}>·</span> Index
+          Rahul Dev Pradhan <span style={{ color: '#dc2626' }}>·</span> Navigation
         </span>
         <button
           type="button"
@@ -99,13 +97,12 @@ export function DawnMenuDrawer({
         </button>
       </div>
 
-      {/* Main Giant Editorial Nav */}
       <nav aria-label="Primary navigation" style={{ margin: '36px 0' }}>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {[
-            { id: 'hero' as StopId, label: 'Index' },
-            { id: 'about' as StopId, label: 'About' },
-            { id: 'skills' as StopId, label: 'Skills' },
+            { id: 'hero' as StopId, label: 'Overview' },
+            { id: 'about' as StopId, label: 'Background' },
+            { id: 'skills' as StopId, label: 'Stack' },
           ].map((item) => (
             <li key={item.id}>
               <button
@@ -117,9 +114,9 @@ export function DawnMenuDrawer({
                   padding: 0,
                   cursor: 'pointer',
                   fontFamily: 'var(--font-editorial)',
-                  fontSize: 'clamp(2.8rem, 7vw, 4.8rem)',
-                  lineHeight: 1.02,
-                  color: '#161a22',
+                  fontSize: 'clamp(2.6rem, 6.5vw, 4.4rem)',
+                  lineHeight: 1.04,
+                  color: '#0f172a',
                 }}
               >
                 {item.label}
@@ -138,25 +135,25 @@ export function DawnMenuDrawer({
                   padding: 0,
                   cursor: 'pointer',
                   fontFamily: 'var(--font-editorial)',
-                  fontSize: 'clamp(2.8rem, 7vw, 4.8rem)',
-                  lineHeight: 1.02,
-                  color: '#161a22',
+                  fontSize: 'clamp(2.6rem, 6.5vw, 4.4rem)',
+                  lineHeight: 1.04,
+                  color: '#0f172a',
                 }}
               >
-                Work
+                Projects
               </button>
               <button
                 type="button"
                 onClick={() => setProjectsOpen((v) => !v)}
                 style={{
                   background: 'none',
-                  border: '1px solid rgba(22,26,34,0.2)',
+                  border: '1px solid rgba(15,23,42,0.2)',
                   borderRadius: '999px',
                   padding: '4px 12px',
                   cursor: 'pointer',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.72rem',
-                  color: '#c92434',
+                  color: '#dc2626',
                 }}
               >
                 {PROJECT_SLOTS.length} {projectsOpen ? '−' : '+'}
@@ -180,7 +177,7 @@ export function DawnMenuDrawer({
                       target="_blank"
                       rel="noreferrer"
                       style={{
-                        color: '#1b4587',
+                        color: '#1d4ed8',
                         textDecoration: 'none',
                         fontSize: '0.96rem',
                         display: 'inline-flex',
@@ -206,9 +203,9 @@ export function DawnMenuDrawer({
                 padding: 0,
                 cursor: 'pointer',
                 fontFamily: 'var(--font-editorial)',
-                fontSize: 'clamp(2.8rem, 7vw, 4.8rem)',
-                lineHeight: 1.02,
-                color: '#161a22',
+                fontSize: 'clamp(2.6rem, 6.5vw, 4.4rem)',
+                lineHeight: 1.04,
+                color: '#0f172a',
               }}
             >
               Contact
@@ -217,14 +214,13 @@ export function DawnMenuDrawer({
         </ul>
       </nav>
 
-      {/* Bottom: Mode Switcher + Contact Copy */}
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
           gap: '20px',
           paddingTop: '20px',
-          borderTop: '1px solid rgba(22, 26, 34, 0.14)',
+          borderTop: '1px solid rgba(15, 23, 42, 0.12)',
         }}
       >
         <div>
@@ -234,7 +230,7 @@ export function DawnMenuDrawer({
               fontSize: '0.66rem',
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: '#636a78',
+              color: '#64748b',
               marginBottom: '10px',
             }}
           >
@@ -254,9 +250,9 @@ export function DawnMenuDrawer({
                   style={{
                     padding: '7px 14px',
                     borderRadius: '999px',
-                    background: active ? '#161a22' : 'rgba(255,252,248,0.65)',
-                    border: `1px solid ${active ? '#161a22' : 'rgba(22,26,34,0.18)'}`,
-                    color: active ? '#faf6f1' : '#161a22',
+                    background: active ? '#0f172a' : 'rgba(255,255,255,0.72)',
+                    border: `1px solid ${active ? '#0f172a' : 'rgba(15,23,42,0.16)'}`,
+                    color: active ? '#f8fafc' : '#0f172a',
                     fontFamily: 'var(--font-sans)',
                     fontSize: '0.78rem',
                     cursor: 'pointer',
@@ -280,13 +276,13 @@ export function DawnMenuDrawer({
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="bnd-btn-solid">
-              Let&apos;s Connect <ArrowUpRight size={14} />
+              GitHub <ArrowUpRight size={14} />
             </a>
             <button type="button" onClick={handleCopy} className="bnd-btn-ghost">
               <Mail size={14} /> {EMAIL} {copied ? <Check size={14} /> : <Copy size={13} />}
             </button>
           </div>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#6b6f78' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: '#64748b' }}>
             © 2026 Rahul Dev Pradhan
           </span>
         </div>
@@ -307,8 +303,7 @@ interface DawnPortfolioUIProps {
 }
 
 /**
- * Clean editorial HUD + 5-stop daylight overlays for the 60 FPS "Brand New Day" 3D journey.
- * Captures designeryash.com's airy porcelain polish, serif elegance & quiet navigation.
+ * Original sunlit architectural HUD + 5-stop overlays for the 60 FPS Brand New Day 3D skyline.
  */
 export function DawnPortfolioUI({
   scrollProgress,
@@ -343,13 +338,13 @@ export function DawnPortfolioUI({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name || 'Visitor'}`);
-    const body = encodeURIComponent(message || 'Hi Rahul, I explored your portfolio and would love to connect.');
+    const body = encodeURIComponent(message || 'Hi Rahul, I explored your portfolio and wanted to connect.');
     window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank');
   };
 
   return (
     <>
-      {/* Minimal designeryash-style Header: Monogram Left + 2-Line Menu Toggle Right */}
+      {/* Original Top Bar with quick section links + Reader View + Mode Drawer */}
       <header
         style={{
           position: 'fixed',
@@ -357,7 +352,7 @@ export function DawnPortfolioUI({
           left: 0,
           right: 0,
           zIndex: 40,
-          padding: '22px clamp(20px, 4.5vw, 52px)',
+          padding: '20px clamp(20px, 4.5vw, 52px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -369,13 +364,16 @@ export function DawnPortfolioUI({
           onClick={() => onJumpToStop('hero')}
           style={{
             pointerEvents: 'auto',
-            background: 'none',
-            border: 'none',
+            background: 'rgba(255, 255, 255, 0.75)',
+            border: '1px solid rgba(15, 23, 42, 0.1)',
+            borderRadius: '999px',
+            padding: '7px 14px',
+            backdropFilter: 'blur(12px)',
             cursor: 'pointer',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '9px',
-            color: '#161a22',
+            color: '#0f172a',
           }}
         >
           <span
@@ -383,22 +381,22 @@ export function DawnPortfolioUI({
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              background: '#c92434',
+              background: '#dc2626',
             }}
           />
-          <span style={{ fontFamily: 'var(--font-editorial)', fontSize: '1.35rem', letterSpacing: '-0.01em' }}>
-            RDP
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.12em' }}>
+            RAHUL DEV PRADHAN
           </span>
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', pointerEvents: 'auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', pointerEvents: 'auto' }}>
           <button
             type="button"
             onClick={onSwitchToWork}
             className="bnd-btn-ghost hide-sm"
             style={{ padding: '8px 14px', fontSize: '0.76rem' }}
           >
-            Straight to Work
+            Reader View
           </button>
           <button
             type="button"
@@ -413,7 +411,7 @@ export function DawnPortfolioUI({
         </div>
       </header>
 
-      {/* Quiet frosted station jump rail */}
+      {/* Right Frosted Station Rail */}
       <nav
         aria-label="Portfolio sections"
         style={{
@@ -428,8 +426,8 @@ export function DawnPortfolioUI({
           alignItems: 'flex-end',
           padding: '12px 13px',
           borderRadius: '18px',
-          background: 'rgba(250, 246, 241, 0.72)',
-          border: '1px solid rgba(22, 26, 34, 0.1)',
+          background: 'rgba(248, 250, 252, 0.78)',
+          border: '1px solid rgba(15, 23, 42, 0.1)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
         }}
@@ -452,16 +450,16 @@ export function DawnPortfolioUI({
                 fontSize: '0.64rem',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: isCurrent ? '#161a22' : 'rgba(22, 26, 34, 0.45)',
+                color: isCurrent ? '#0f172a' : 'rgba(15, 23, 42, 0.45)',
               }}
             >
-              <span className="hide-sm">{stop.id === 'projects' ? 'Work' : stop.label}</span>
+              <span className="hide-sm">{stop.label}</span>
               <span
                 style={{
                   width: isCurrent ? '8px' : '5px',
                   height: isCurrent ? '8px' : '5px',
                   borderRadius: '50%',
-                  background: isCurrent ? '#c92434' : 'rgba(22, 26, 34, 0.3)',
+                  background: isCurrent ? '#dc2626' : 'rgba(15, 23, 42, 0.3)',
                   transition: 'all 0.2s ease',
                 }}
               />
@@ -470,7 +468,7 @@ export function DawnPortfolioUI({
         })}
       </nav>
 
-      {/* 01 HERO — Warm sunlit editorial serif title */}
+      {/* 01 HERO */}
       {heroFade > 0.01 && (
         <section
           aria-label="Rahul Dev Pradhan"
@@ -494,18 +492,18 @@ export function DawnPortfolioUI({
               display: 'inline-block',
               padding: '5px 12px',
               borderRadius: '999px',
-              background: 'rgba(250, 246, 241, 0.82)',
-              border: '1px solid rgba(22, 26, 34, 0.1)',
+              background: 'rgba(248, 250, 252, 0.84)',
+              border: '1px solid rgba(15, 23, 42, 0.1)',
               backdropFilter: 'blur(10px)',
               fontFamily: 'var(--font-mono)',
               fontSize: '0.68rem',
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: '#1b4587',
+              color: '#1d4ed8',
               marginBottom: '14px',
             }}
           >
-            Brand New Day · Backend &amp; Applied AI
+            Backend Architecture · Applied AI
           </div>
           <h1
             className="bnd-rise-2"
@@ -515,25 +513,25 @@ export function DawnPortfolioUI({
               fontWeight: 400,
               lineHeight: 0.94,
               letterSpacing: '-0.02em',
-              color: '#161a22',
-              textShadow: '0 4px 28px rgba(243, 237, 230, 0.72)',
+              color: '#0f172a',
+              textShadow: '0 4px 28px rgba(244, 247, 251, 0.82)',
             }}
           >
-            Engineer By Trade.
+            Rahul Dev
             <br />
-            <span style={{ fontStyle: 'italic', color: '#c92434' }}>Builder</span> By Habit.
+            <span style={{ fontStyle: 'italic', color: '#dc2626' }}>Pradhan.</span>
           </h1>
           <p
             className="bnd-rise-3"
             style={{
               marginTop: '14px',
-              maxWidth: '460px',
+              maxWidth: '470px',
               fontSize: '0.96rem',
               lineHeight: 1.6,
-              color: '#2d333d',
+              color: '#334155',
             }}
           >
-            Crafting calm, resilient backend architectures and applied AI systems — framed in morning light.
+            Software engineer building resilient APIs, RAG pipelines, and developer tools — set across a sunlit 60 FPS skyline.
           </p>
           <div
             className="bnd-rise-3"
@@ -541,13 +539,16 @@ export function DawnPortfolioUI({
               marginTop: '22px',
               display: 'flex',
               alignItems: 'center',
-              gap: '14px',
+              gap: '12px',
               pointerEvents: heroFade > 0.25 ? 'auto' : 'none',
             }}
           >
             <button type="button" onClick={() => onJumpToStop('about')} className="bnd-btn-solid">
-              Scroll to Explore <ArrowDown size={14} />
+              Enter Skyline <ArrowDown size={14} />
             </button>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="bnd-btn-ghost">
+              GitHub <ArrowUpRight size={14} />
+            </a>
           </div>
         </section>
       )}
@@ -555,7 +556,7 @@ export function DawnPortfolioUI({
       {/* 02 ABOUT */}
       {aboutVis > 0.01 && (
         <section
-          aria-label="About Rahul"
+          aria-label="Engineering Background"
           style={{
             position: 'fixed',
             left: 'clamp(18px, 4.5vw, 56px)',
@@ -574,24 +575,24 @@ export function DawnPortfolioUI({
                 fontSize: '0.64rem',
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: '#1b4587',
+                color: '#1d4ed8',
                 marginBottom: '8px',
               }}
             >
-              02 / About · Bhubaneswar, IN
+              02 / Engineering Background · Bhubaneswar, IN
             </div>
-            <h2 style={{ fontFamily: 'var(--font-editorial)', fontSize: '2.25rem', fontWeight: 400, lineHeight: 1.05 }}>
-              Noticing what holds systems together.
+            <h2 style={{ fontFamily: 'var(--font-editorial)', fontSize: '2.2rem', fontWeight: 400, lineHeight: 1.05 }}>
+              Three years shipping production systems.
             </h2>
-            <p style={{ marginTop: '12px', fontSize: '0.9rem', lineHeight: 1.62, color: '#454c59' }}>
-              Associate Product Engineer with <strong style={{ color: '#161a22' }}>3+ years of IT experience</strong> across enterprise healthcare workflows, clean REST &amp; microservice APIs, and applied LLM / RAG engineering.
+            <p style={{ marginTop: '12px', fontSize: '0.9rem', lineHeight: 1.62, color: '#475569' }}>
+              Associate Product Engineer with <strong style={{ color: '#0f172a' }}>3+ years of IT experience</strong> across enterprise healthcare workflows, REST &amp; microservice APIs, and applied LLM / RAG engineering.
             </p>
             <div style={{ marginTop: '18px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <button type="button" onClick={() => onJumpToStop('skills')} className="bnd-btn-solid">
-                Core Stack <ArrowDown size={14} />
+                Technical Stack <ArrowDown size={14} />
               </button>
               <button type="button" onClick={() => onJumpToStop('hero')} className="bnd-btn-ghost">
-                Top
+                Overview
               </button>
             </div>
           </div>
@@ -601,7 +602,7 @@ export function DawnPortfolioUI({
       {/* 03 SKILLS */}
       {skillsVis > 0.01 && (
         <section
-          aria-label="Core Stack"
+          aria-label="Technical Stack"
           style={{
             position: 'fixed',
             left: 'clamp(18px, 4.5vw, 56px)',
@@ -620,11 +621,11 @@ export function DawnPortfolioUI({
                 fontSize: '0.64rem',
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: '#c92434',
+                color: '#dc2626',
                 marginBottom: '8px',
               }}
             >
-              03 / Core Architecture
+              03 / Technical Stack
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '14px' }}>
               {SKILL_CORES.map((core) => {
@@ -637,9 +638,9 @@ export function DawnPortfolioUI({
                     style={{
                       padding: '5px 11px',
                       borderRadius: '999px',
-                      background: active ? '#161a22' : 'rgba(255,255,255,0.6)',
-                      border: `1px solid ${active ? '#161a22' : 'rgba(22,26,34,0.16)'}`,
-                      color: active ? '#faf6f1' : '#3a414d',
+                      background: active ? '#0f172a' : 'rgba(255,255,255,0.7)',
+                      border: `1px solid ${active ? '#0f172a' : 'rgba(15,23,42,0.15)'}`,
+                      color: active ? '#f8fafc' : '#334155',
                       fontSize: '0.72rem',
                       cursor: 'pointer',
                     }}
@@ -652,34 +653,34 @@ export function DawnPortfolioUI({
             <h2 style={{ fontFamily: 'var(--font-editorial)', fontSize: '2rem', fontWeight: 400 }}>
               {activeSkill.name}
             </h2>
-            <p style={{ marginTop: '6px', fontSize: '0.88rem', lineHeight: 1.56, color: '#474f5e' }}>
+            <p style={{ marginTop: '6px', fontSize: '0.88rem', lineHeight: 1.56, color: '#475569' }}>
               {activeSkill.summary}
             </p>
             <div
               style={{
                 marginTop: '12px',
                 paddingTop: '10px',
-                borderTop: '1px solid rgba(22,26,34,0.1)',
+                borderTop: '1px solid rgba(15,23,42,0.1)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.64rem',
-                color: '#636a78',
+                color: '#64748b',
               }}
             >
               Also: {SUPPORTING_STACK.join(' · ')}
             </div>
             <div style={{ marginTop: '16px', display: 'flex', gap: '10px' }}>
               <button type="button" onClick={() => onJumpToStop('projects')} className="bnd-btn-solid">
-                Selected Work <ArrowDown size={14} />
+                Featured Projects <ArrowDown size={14} />
               </button>
             </div>
           </div>
         </section>
       )}
 
-      {/* 04 WORK */}
+      {/* 04 PROJECTS */}
       {workVis > 0.01 && (
         <section
-          aria-label="Selected Projects"
+          aria-label="Featured Repositories"
           style={{
             position: 'fixed',
             left: 'clamp(18px, 4.5vw, 56px)',
@@ -701,12 +702,12 @@ export function DawnPortfolioUI({
                 fontSize: '0.64rem',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: '#1b4587',
+                color: '#1d4ed8',
                 marginBottom: '10px',
               }}
             >
-              <span>04 / Selected Work</span>
-              <a href={ALL_REPOS_URL} target="_blank" rel="noreferrer" style={{ color: '#c92434', textDecoration: 'none' }}>
+              <span>04 / Featured Repositories</span>
+              <a href={ALL_REPOS_URL} target="_blank" rel="noreferrer" style={{ color: '#dc2626', textDecoration: 'none' }}>
                 All 25 Repos ↗
               </a>
             </div>
@@ -722,9 +723,9 @@ export function DawnPortfolioUI({
                       flex: 1,
                       padding: '6px',
                       borderRadius: '999px',
-                      background: active ? '#c92434' : 'rgba(255,255,255,0.65)',
-                      border: `1px solid ${active ? '#c92434' : 'rgba(22,26,34,0.16)'}`,
-                      color: active ? '#fff' : '#3a414d',
+                      background: active ? '#dc2626' : 'rgba(255,255,255,0.7)',
+                      border: `1px solid ${active ? '#dc2626' : 'rgba(15,23,42,0.15)'}`,
+                      color: active ? '#fff' : '#334155',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.68rem',
                       cursor: 'pointer',
@@ -738,12 +739,12 @@ export function DawnPortfolioUI({
             <h2 style={{ fontFamily: 'var(--font-editorial)', fontSize: '2rem', fontWeight: 400, lineHeight: 1.05 }}>
               {activeProj.name}
             </h2>
-            <p style={{ marginTop: '6px', fontSize: '0.88rem', lineHeight: 1.56, color: '#474f5e' }}>
+            <p style={{ marginTop: '6px', fontSize: '0.88rem', lineHeight: 1.56, color: '#475569' }}>
               {activeProj.description}
             </p>
             <div style={{ marginTop: '16px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <a href={activeProj.link} target="_blank" rel="noreferrer" className="bnd-btn-solid">
-                Explore Project <ArrowUpRight size={14} />
+                Open Repository <ArrowUpRight size={14} />
               </a>
               <button type="button" onClick={() => onJumpToStop('contact')} className="bnd-btn-ghost">
                 Contact <ArrowDown size={14} />
@@ -753,7 +754,7 @@ export function DawnPortfolioUI({
         </section>
       )}
 
-      {/* 05 CONTACT — designeryash.com signature finale */}
+      {/* 05 CONTACT */}
       {contactVis > 0.01 && (
         <section
           aria-label="Contact Rahul"
@@ -779,7 +780,7 @@ export function DawnPortfolioUI({
                 fontSize: '0.66rem',
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: '#1b4587',
+                color: '#1d4ed8',
                 marginBottom: '10px',
               }}
             >
@@ -788,27 +789,27 @@ export function DawnPortfolioUI({
             <h2
               style={{
                 fontFamily: 'var(--font-editorial)',
-                fontSize: 'clamp(2.6rem, 5.5vw, 4rem)',
+                fontSize: 'clamp(2.5rem, 5.2vw, 3.8rem)',
                 fontWeight: 400,
-                lineHeight: 0.98,
-                color: '#161a22',
+                lineHeight: 1,
+                color: '#0f172a',
               }}
             >
-              Pull up a <span style={{ fontStyle: 'italic', color: '#c92434' }}>chair.</span>
+              Let&apos;s build something <span style={{ fontStyle: 'italic', color: '#dc2626' }}>reliable.</span>
             </h2>
 
             <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
               <button type="button" onClick={() => onJumpToStop('hero')} className="bnd-btn-ghost">
-                <ArrowLeft size={14} /> Back to Start
+                <ArrowUp size={14} /> Overview
               </button>
               <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="bnd-btn-solid">
-                Let&apos;s Connect <ArrowUpRight size={14} />
+                GitHub Profile <ArrowUpRight size={14} />
               </a>
             </div>
 
             <div style={{ marginTop: '18px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
               <button type="button" onClick={handleCopy} className="bnd-btn-ghost" style={{ padding: '7px 14px', fontSize: '0.74rem' }}>
-                <Mail size={13} /> {EMAIL} {copied ? <Check size={13} color="#1b4587" /> : <Copy size={12} />}
+                <Mail size={13} /> {EMAIL} {copied ? <Check size={13} color="#1d4ed8" /> : <Copy size={12} />}
               </button>
               <button
                 type="button"
@@ -818,7 +819,7 @@ export function DawnPortfolioUI({
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: '0.76rem',
-                  color: '#c92434',
+                  color: '#dc2626',
                   textDecoration: 'underline',
                 }}
               >
@@ -837,9 +838,9 @@ export function DawnPortfolioUI({
                   style={{
                     padding: '9px 12px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(22,26,34,0.18)',
-                    background: '#fffcf8',
-                    color: '#161a22',
+                    border: '1px solid rgba(15,23,42,0.16)',
+                    background: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.84rem',
                   }}
                 />
@@ -852,9 +853,9 @@ export function DawnPortfolioUI({
                   style={{
                     padding: '9px 12px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(22,26,34,0.18)',
-                    background: '#fffcf8',
-                    color: '#161a22',
+                    border: '1px solid rgba(15,23,42,0.16)',
+                    background: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.84rem',
                     resize: 'none',
                   }}

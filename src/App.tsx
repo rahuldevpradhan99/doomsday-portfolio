@@ -155,9 +155,10 @@ export function App() {
     <>
       {showDawnLoader && (
         <DawnLoader
-          onChooseRoute={(route) => {
+          onComplete={() => setShowDawnLoader(false)}
+          onSkipToReader={() => {
             setShowDawnLoader(false);
-            handleSetSceneMode(route === 'work' ? 'work' : 'dawn');
+            handleSetSceneMode('work');
           }}
         />
       )}

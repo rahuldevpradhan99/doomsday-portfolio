@@ -11,16 +11,16 @@
   --ember-bright: #ff8c3a;
   --cold-green: #3be8a0;
   /* Brand New Day editorial daylight palette */
-  --bnd-canvas: #f3ede6;
-  --bnd-stone: #e9dfd5;
-  --bnd-ink: #161a22;
-  --bnd-muted: #525967;
-  --bnd-crimson: #c92434;
-  --bnd-crimson-bright: #df2f40;
-  --bnd-cobalt: #1b4587;
-  --bnd-cobalt-soft: #2e62b5;
-  --bnd-hairline: rgba(22, 26, 34, 0.12);
-  --bnd-glass: rgba(250, 246, 241, 0.8);
+  --bnd-canvas: #f6f8fc;
+  --bnd-stone: #edf2f8;
+  --bnd-ink: #0f172a;
+  --bnd-muted: #475569;
+  --bnd-crimson: #dc2626;
+  --bnd-crimson-bright: #ef4444;
+  --bnd-cobalt: #1d4ed8;
+  --bnd-cobalt-soft: #2563eb;
+  --bnd-hairline: rgba(15, 23, 42, 0.12);
+  --bnd-glass: rgba(246, 248, 252, 0.84);
   --font-editorial: 'Instrument Serif', 'Cinzel', Georgia, serif;
   --font-display: 'Oswald', sans-serif;
   --font-serif: 'Cinzel', serif;
